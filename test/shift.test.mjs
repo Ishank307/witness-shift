@@ -22,6 +22,10 @@ test("SIGKILL after scout: next process resumes without calling scout twice", (t
   const read = (name) => readFileSync(`${folder}/${name}`, "utf8");
   const report = JSON.parse(read("report.json"));
   assert.equal(report.results.length, jobs.length);
+  assert.equal(
+    report.results.find((row) => row.key === "circuit-breaker").status,
+    "caught",
+  );
   assert.ok(report.results.some((x) => x.status === "verified"));
   assert.equal(read("events.jsonl").split('"event":"scout"').length, 2);
   assert.match(read("events.jsonl"), /resume/);

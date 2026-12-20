@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   renameSync,
   writeFileSync,
 } from "node:fs";
@@ -64,6 +65,21 @@ if (mode === "replay") {
 const revision = execFileSync("/usr/bin/git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
+function applyReviewedCases() {
+  const dir = "test/cases";
+  if (!existsSync(dir)) return;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    for (const { key, example } of JSON.parse(
+      readFileSync(`${dir}/${file}`, "utf8"),
+    )) {
+      const job = jobs.find((item) => item.id === key);
+      if (!job || !verify(job, example))
+        throw Error(`Invalid reviewed case: ${key}`);
+      job.baseline.push(example);
+    }
+  }
+}
+applyReviewedCases();
 const restart = existsSync(`${folder}/state.json`);
 const state = restart
   ? read("state.json")
