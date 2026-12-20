@@ -4,6 +4,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {jobs,evaluate,verify} from './policies.mjs';
 import {scout,witness,sonar} from './agents.mjs';
 import {workflow} from './omega.mjs';
+import {bundle} from './review.mjs';
 import {render} from './report.mjs';
 
 const [mode,id=`shift-${Date.now()}`,flag]=process.argv.slice(2);
@@ -119,7 +120,11 @@ async function execute(){
     delete state.saved;
     persist();
   }
+  const finalSignals=await signals();
   publish();
+  const patch=bundle(state,finalSignals);
+  if(patch) save('review.patch',patch);
+  log('release',{gate:state.gate,decision:patch?'human-review':'hold'});
   state.done=true;
   persist();
   log('complete',{count:state.results.length,report:`${folder}/morning.html`});

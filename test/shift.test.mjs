@@ -20,6 +20,7 @@ test('SIGKILL after scout: next process resumes without calling scout twice', t=
   assert.equal(read('events.jsonl').split('"event":"scout"').length,2);
   assert.match(read('events.jsonl'), /resume/);
   assert.match(read('morning.html'), /Witness Shift/);
+  assert.match(read('events.jsonl'), /"decision":"hold"/);
   assert.equal(run().status,0);
   assert.equal(JSON.parse(read('report.json')).results.length,jobs.length);
 });
