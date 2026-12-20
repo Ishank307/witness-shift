@@ -1,5 +1,7 @@
 import {
   AgentWorkflowRunner,
+  FileWorkflowRunStore,
+  workflowRunStoreToolJournal,
   OmegaRuntime,
   ProviderRegistry,
   ToolRegistry,
@@ -10,7 +12,7 @@ import {
   toolStep,
 } from "@future-agi/omega-core";
 
-export async function workflow({ id, stages, saved, save }) {
+export async function workflow({ id, stages, saved, save, folder }) {
   const tools = new ToolRegistry();
   const steps = [inputStep()];
 
@@ -35,6 +37,7 @@ export async function workflow({ id, stages, saved, save }) {
   const runner = new AgentWorkflowRunner({
     runtime,
     agents: [],
+    journal: workflowRunStoreToolJournal(new FileWorkflowRunStore(`${folder}/${id}`), id),
     onEvent({ kind, workflowRunId, checkpoint }) {
       if (kind === "workflow.checkpointed") save({ workflowRunId, checkpoint });
     },

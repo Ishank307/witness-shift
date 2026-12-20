@@ -15,7 +15,9 @@ test("SIGKILL after scout: next process resumes without calling scout twice", (t
     });
   const killed = run("--crash");
   assert.equal(killed.signal, "SIGKILL", killed.stderr);
+  assert.doesNotMatch(killed.stderr, /JOURNAL_ABSENT/);
   const restarted = run();
+  assert.doesNotMatch(restarted.stderr, /JOURNAL_ABSENT/);
   assert.equal(restarted.status, 0, restarted.stderr);
   const read = (name) => readFileSync(`${folder}/${name}`, "utf8");
   const report = JSON.parse(read("report.json"));

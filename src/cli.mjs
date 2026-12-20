@@ -199,6 +199,7 @@ async function execute() {
     if (state.saved?.checkpoint.phase !== "succeeded") {
       await workflow({
         id: `mutation-${i}`,
+        folder,
         stages,
         saved: state.saved,
         save: checkpoint,
