@@ -1,0 +1,26 @@
+{
+  "id": "greenproof",
+  "mode": "live",
+  "revision": "e3cf595d2d18cb361beb434c02374cd6248dea47",
+  "startedAt": "2026-12-20T21:59:09.492Z",
+  "updatedAt": "2026-12-20T21:59:23.942Z",
+  "results": [
+    {
+      "key": "circuit-breaker",
+      "policy": "Open a dependency circuit breaker on frequent failures",
+      "mutation": "Change only dependency failure rate (%) >= 50 to dependency failure rate (%) > 50.",
+      "contract": "Arguments in order: (dependency failure rate (%), calls in observation window (count), consecutive failures (count)). Return true if and only if dependency failure rate (%) >= 50 AND calls in observation window (count) >= 20 AND consecutive failures (count) >= 3. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          50,
+          20,
+          3
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    }
+  ],
+  "gate": "OK"
+}

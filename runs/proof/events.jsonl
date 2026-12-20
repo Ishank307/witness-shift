@@ -1,0 +1,15 @@
+{"at":"2026-12-20T21:59:09.492Z","event":"start","id":"greenproof","mode":"live","revision":"e3cf595d2d18cb361beb434c02374cd6248dea47"}
+{"at":"2026-12-20T21:59:09.510Z","event":"checkpoint","step":0,"next":["scout"]}
+{"at":"2026-12-20T21:59:10.391Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"e3cf595d2d18cb361beb434c02374cd6248dea47"}
+{"at":"2026-12-20T21:59:17.336Z","event":"scout","order":["circuit-breaker","canary-rollback","replication-lag","disk-exhaustion","fast-burn-page","certificate-expiry","scale-in","cpu-saturation","error-budget-freeze","canary-promotion","node-drain","backup-staleness","connection-pool","http-error-rate","network-loss","tail-latency","scale-out","memory-pressure","queue-backlog","cache-degradation","traffic-failover","restore-validation","readiness-admission","log-ingestion"]}
+{"at":"2026-12-20T21:59:17.342Z","event":"checkpoint","step":1,"next":["witness"]}
+{"at":"2026-12-20T21:59:18.185Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"e3cf595d2d18cb361beb434c02374cd6248dea47"}
+{"at":"2026-12-20T21:59:18.188Z","event":"challenge","key":"circuit-breaker"}
+{"at":"2026-12-20T21:59:23.015Z","event":"verdict","key":"circuit-breaker","status":"verified","example":{"inputs":[50,20,3],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T21:59:23.026Z","event":"checkpoint","step":2,"next":["review"]}
+{"at":"2026-12-20T21:59:23.032Z","event":"checkpoint","step":3,"next":["final"]}
+{"at":"2026-12-20T21:59:23.035Z","event":"checkpoint","step":4,"next":[]}
+{"at":"2026-12-20T21:59:23.039Z","event":"checkpoint","step":4,"next":[]}
+{"at":"2026-12-20T21:59:23.940Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"e3cf595d2d18cb361beb434c02374cd6248dea47"}
+{"at":"2026-12-20T21:59:23.948Z","event":"release","gate":"OK","decision":"human-review"}
+{"at":"2026-12-20T21:59:23.951Z","event":"complete","count":1,"report":"runs/greenproof/morning.html"}

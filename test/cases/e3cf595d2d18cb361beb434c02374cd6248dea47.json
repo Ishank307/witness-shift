@@ -1,0 +1,13 @@
+[
+  {
+    "key": "circuit-breaker",
+    "example": {
+      "inputs": [
+        50,
+        20,
+        3
+      ],
+      "expected": true
+    }
+  }
+]
