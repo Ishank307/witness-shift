@@ -8,5 +8,12 @@
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs demo",
+    "live": "node src/cli.mjs live",
+    "shift": "node src/cli.mjs shift",
+    "replay": "node src/cli.mjs replay"
   }
 }
