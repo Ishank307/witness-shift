@@ -10,5 +10,6 @@ test('renders evidence without trusting agent strings',()=>{
   assert.doesNotMatch(html, /<script>alert/);
   assert.match(html,/&lt;script&gt;/);
   assert.match(html,/attempt/);
+  assert.match(html,/1 new test to inspect/);
   assert.match(html,/NONE/);
 });
