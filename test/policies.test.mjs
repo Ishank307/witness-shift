@@ -1,8 +1,8 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { jobs, evaluate, verify } from '../src/policies.mjs';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { jobs, evaluate, verify } from "../src/policies.mjs";
 
-test('jobs contains at least 18 distinct policy mutations', () => {
+test("jobs contains at least 18 distinct policy mutations", () => {
   assert.ok(Array.isArray(jobs));
   assert.ok(jobs.length >= 18);
 
@@ -10,8 +10,8 @@ test('jobs contains at least 18 distinct policy mutations', () => {
   const mutations = new Set();
 
   for (const job of jobs) {
-    for (const key of ['id', 'policy', 'mutation', 'contract']) {
-      assert.equal(typeof job[key], 'string', key);
+    for (const key of ["id", "policy", "mutation", "contract"]) {
+      assert.equal(typeof job[key], "string", key);
       assert.ok(job[key].trim().length > 0, key);
     }
 
@@ -30,22 +30,30 @@ test('jobs contains at least 18 distinct policy mutations', () => {
   }
 });
 
-test('all baseline examples pass the original policies', () => {
+test("all baseline examples pass the original policies", () => {
   for (const job of jobs) {
     for (const example of job.baseline) {
-      assert.deepEqual(Object.keys(example).sort(), ['expected', 'inputs']);
+      assert.deepEqual(Object.keys(example).sort(), ["expected", "inputs"]);
       assert.ok(Array.isArray(example.inputs), job.id);
       assert.equal(example.inputs.length, job.boundary.length, job.id);
       assert.ok(example.inputs.every(Number.isFinite), job.id);
-      assert.equal(typeof example.expected, 'boolean', job.id);
+      assert.equal(typeof example.expected, "boolean", job.id);
       assert.equal(evaluate(job, example.inputs), example.expected, job.id);
-      assert.equal(evaluate(job, example.inputs, false), example.expected, job.id);
-      assert.equal(typeof evaluate(job, example.inputs, true), 'boolean', job.id);
+      assert.equal(
+        evaluate(job, example.inputs, false),
+        example.expected,
+        job.id,
+      );
+      assert.equal(
+        typeof evaluate(job, example.inputs, true),
+        "boolean",
+        job.id,
+      );
     }
   }
 });
 
-test('baselines catch some mutants and leave at least 12 survivors', () => {
+test("baselines catch some mutants and leave at least 12 survivors", () => {
   let caught = 0;
   let survivors = 0;
 
@@ -61,26 +69,29 @@ test('baselines catch some mutants and leave at least 12 survivors', () => {
     }
   }
 
-  assert.ok(caught > 0, 'Expected at least one baseline-caught mutant');
-  assert.ok(survivors >= 12, `Expected at least 12 survivors, got ${survivors}`);
+  assert.ok(caught > 0, "Expected at least one baseline-caught mutant");
+  assert.ok(
+    survivors >= 12,
+    `Expected at least 12 survivors, got ${survivors}`,
+  );
   assert.equal(caught + survivors, jobs.length);
 });
 
-test('every boundary distinguishes the original from its mutant', () => {
+test("every boundary distinguishes the original from its mutant", () => {
   for (const job of jobs) {
     const inputs = [...job.boundary];
     const original = evaluate(job, inputs);
     const mutant = evaluate(job, inputs, true);
 
-    assert.equal(typeof original, 'boolean', job.id);
-    assert.equal(typeof mutant, 'boolean', job.id);
+    assert.equal(typeof original, "boolean", job.id);
+    assert.equal(typeof mutant, "boolean", job.id);
     assert.notEqual(original, mutant, job.id);
     assert.equal(verify(job, { inputs, expected: original }), true, job.id);
     assert.equal(verify(job, { inputs, expected: mutant }), false, job.id);
   }
 });
 
-test('verify accepts baseline examples only when they kill the mutant', () => {
+test("verify accepts baseline examples only when they kill the mutant", () => {
   for (const job of jobs) {
     for (const { inputs, expected } of job.baseline) {
       const killsMutant = evaluate(job, inputs, true) !== expected;
@@ -91,7 +102,7 @@ test('verify accepts baseline examples only when they kill the mutant', () => {
   }
 });
 
-test('verify rejects malformed examples without throwing', () => {
+test("verify rejects malformed examples without throwing", () => {
   for (const job of jobs) {
     const inputs = [...job.boundary];
     const expected = evaluate(job, inputs);
@@ -101,7 +112,7 @@ test('verify rejects malformed examples without throwing', () => {
       null,
       false,
       0,
-      '',
+      "",
       [],
       {},
       inputs,
@@ -111,7 +122,7 @@ test('verify rejects malformed examples without throwing', () => {
       { inputs, expected, extra: undefined },
       { inputs: null, expected },
       { inputs: undefined, expected },
-      { inputs: '0', expected },
+      { inputs: "0", expected },
       { inputs: {}, expected },
       { inputs: [], expected },
       { inputs: inputs.slice(1), expected },
