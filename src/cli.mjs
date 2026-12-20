@@ -34,7 +34,7 @@ function replay(){
   }
 }
 if(mode==='replay') {replay();process.exit(0);}
-const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const revision=execFileSync('/usr/bin/git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const restart=existsSync(`${folder}/state.json`);
 const state=restart?read('state.json'):{id,mode,revision,startedAt:now(),results:[],gate:'OFFLINE'};
 if(state.mode!==mode||state.revision!==revision) throw Error('Mode or revision changed; use a new run ID');
