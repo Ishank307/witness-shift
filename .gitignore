@@ -1,0 +1,11 @@
+.local/
+.env*
+!.env.example
+.tirion*/
+tirion-settings.toml
+node_modules/
+coverage/
+.runs/
+runs/*
+!runs/README.md
+*.log
