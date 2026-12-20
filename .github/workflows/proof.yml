@@ -1,0 +1,29 @@
+name: Regression proof
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run demo -- ci
+      - run: npm run replay -- ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-proof-node-${{ matrix.node }}
+          path: |
+            runs/ci/morning.html
+            runs/ci/events.jsonl
+            runs/ci/cases.json
