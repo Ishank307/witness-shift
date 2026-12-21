@@ -6,7 +6,13 @@
 
 Witness Shift tests the tests behind SRE decisions. Overnight, it changes one comparison at a time in memory, asks Tirion to write a test for each change that slipped past the baseline, and runs that test against both versions. In the morning you get evidence and, only on a matching green SonarQube analysis, a test-only patch.
 
-[Live run log](runs/proof/events.jsonl) · [Actual patch](runs/proof/review.patch) · [Build notes](docs/build.md) · [SonarQube](https://sonarcloud.io/summary/overall?id=Ishank307_witness-shift&branch=main)
+[Six-hour run log](runs/submission/events.jsonl) · [Morning report](runs/submission/morning.html) · [Review patch](runs/submission/review.patch) · [Demo video (1:13)](docs/Witness-Shift-demo.mp4) · [Build notes](docs/build.md) · [SonarQube](https://sonarcloud.io/summary/overall?id=Ishank307_witness-shift&branch=main)
+
+**Overnight result:** One unattended run, 6 hours 10 minutes, 24 distinct mutations. The baseline caught 5; Tirion produced 19 additional tests that passed against the original policy and failed against its mutant. SonarQube passed on the exact tested commit. The patch is for human review; nothing was merged.
+
+```sh
+npm run replay -- submission   # Replay all 19 cases from the published run
+```
 
 ## One case, end to end
 
