@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Witness Shift · Handoff</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  background: #101b20;
+  color: #f4f2e7;
+  max-width: 1060px;
+  margin: auto;
+  padding: 0 5%;
+  font:
+    16px/1.55 Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+header,
+nav,
+section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid #425256;
+  margin-bottom: 46px;
+}
+header b {
+  font-size: 20px;
+  color: #ffbd79;
+}
+small,
+footer {
+  font: 12px/1.6 monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #b1c2c5;
+}
+h1 {
+  font:
+    normal clamp(32px, 4vw, 43px)/1.1 Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 14px 0;
+}
+p,
+code,
+aside {
+  color: #bdd0d3;
+}
+a {
+  color: inherit;
+}
+nav {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+aside {
+  margin-top: 26px;
+  border-block: 1px solid #425256;
+  padding: 14px 0;
+}
+h2 {
+  margin-top: 36px;
+  font-size: 19px;
+}
+.strip {
+  display: flex;
+  gap: 4px;
+  margin: 28px 0 12px;
+}
+i {
+  background: currentColor;
+  height: 13px;
+  flex: 1;
+}
+.verified {
+  color: #8fe2bb;
+}
+.caught {
+  color: #a9c7e7;
+}
+.review {
+  color: #ffbd79;
+}
+details {
+  border-bottom: 1px solid #425256;
+}
+summary {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr auto;
+  gap: 12px;
+  cursor: pointer;
+  align-items: center;
+  padding: 16px 0;
+}
+summary span,
+section {
+  color: #f4f2e7;
+}
+summary span:before {
+  content: "+ ";
+  color: #98aaae;
+}
+details[open] span:before {
+  content: "− ";
+}
+summary:hover {
+  background: #1f323a;
+}
+strong {
+  font: 14px monospace;
+}
+section {
+  padding: 20px;
+  background: #1a2b32;
+}
+pre {
+  flex: none;
+  min-width: 180px;
+  margin: 0;
+  font-size: 13px;
+  color: #8fe2bb;
+  white-space: pre-wrap;
+}
+footer {
+  padding: 40px 0;
+}
+@media (max-width: 620px) {
+  section,
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  summary {
+    grid-template-columns: 1fr auto;
+  }
+  summary code {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  nav {
+    gap: 9px;
+  }
+}
+</style>
+  <header><b>◒ &nbsp; Witness Shift</b><small>shift / night-20261220</small></header>
+  <main><small>Morning handoff &nbsp; / &nbsp; 2026-12-21T04:11:32.804Z</small><h1>19 new tests to inspect. 0 unresolved.</h1>
+  <p>Each new test passed on the original policy and caught a deliberate change. Nothing was merged.</p>
+  <div class="strip" aria-hidden="true"><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="verified"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i><i class="caught"></i></div>
+  <nav><span class="verified">● 19 new tests</span><span class="caught">● 5 caught by baseline</span><span class="review">● 0 need review</span></nav>
+  <aside><a href="https://sonarcloud.io/summary/overall?id=Ishank307_witness-shift&amp;branch=main">SonarQube ↗</a> OK &nbsp; · &nbsp; <code>7c09e09794</code></aside>
+  <h2>Mutation ledger</h2><details class="verified" open><summary><span>Roll back a canary with a sustained error regression</span><code>Change only error rate increase (percentage points) &gt;= 2 to error rate increase (percentage points) &gt; 2.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (error rate increase (percentage points), canary requests (count), regression duration (minutes)). Return true if and only if error rate increase (percentage points) &gt;= 2 AND canary requests (count) &gt;= 500 AND regression duration (minutes) &gt;= 3. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    2,
+    500,
+    3
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Remove a stale database replica from read routing</span><code>Change only replication lag (seconds) &gt;= 30 to replication lag (seconds) &gt; 30.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (replication lag (seconds), lag duration (seconds), other healthy replicas (count)). Return true if and only if replication lag (seconds) &gt;= 30 AND lag duration (seconds) &gt;= 60 AND other healthy replicas (count) &gt;= 1. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    30,
+    60,
+    1
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Page on imminent disk exhaustion</span><code>Change only free disk space (%) &lt;= 8 to free disk space (%) &lt; 8.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (free disk space (%), projected time to full (hours), disk growth (GiB/hour)). Return true if and only if free disk space (%) &lt;= 8 AND projected time to full (hours) &lt; 6 AND disk growth (GiB/hour) &gt; 0. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    8,
+    5,
+    1
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Page on multi-window SLO error budget burn</span><code>Change only one-hour burn rate (multiples of allowed rate) &gt;= 14.4 to one-hour burn rate (multiples of allowed rate) &gt; 14.4.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (one-hour burn rate (multiples of allowed rate), five-minute burn rate (multiples of allowed rate), one-hour requests (count)). Return true if and only if one-hour burn rate (multiples of allowed rate) &gt;= 14.4 AND five-minute burn rate (multiples of allowed rate) &gt;= 14.4 AND one-hour requests (count) &gt;= 1000. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    14.4,
+    15,
+    1000
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Remove capacity under sustained low utilization</span><code>Change only average CPU utilization (%) &lt; 30 to average CPU utilization (%) &lt;= 30.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (average CPU utilization (%), low utilization duration (minutes), replicas above minimum (count), pending requests (count)). Return true if and only if average CPU utilization (%) &lt; 30 AND low utilization duration (minutes) &gt;= 15 AND replicas above minimum (count) &gt;= 1 AND pending requests (count) &lt;= 0. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    30,
+    15,
+    1,
+    0
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Escalate an expiring certificate after renewal failures</span><code>Change only certificate lifetime remaining (days) &lt;= 14 to certificate lifetime remaining (days) &lt; 14.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (certificate lifetime remaining (days), consecutive renewal failures (count)). Return true if and only if certificate lifetime remaining (days) &lt;= 14 AND consecutive renewal failures (count) &gt;= 2. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    14,
+    2
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Page on sustained CPU saturation</span><code>Change only CPU utilization (%) &gt;= 90 to CPU utilization (%) &gt; 90.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (CPU utilization (%), saturation duration (minutes), active instances (count)). Return true if and only if CPU utilization (%) &gt;= 90 AND saturation duration (minutes) &gt;= 10 AND active instances (count) &gt;= 2. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    90,
+    10,
+    2
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Alert on sustained high p99 request latency</span><code>Change only p99 latency (milliseconds) &gt;= 750 to p99 latency (milliseconds) &gt; 750.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (p99 latency (milliseconds), sample size (requests), breach duration (minutes)). Return true if and only if p99 latency (milliseconds) &gt;= 750 AND sample size (requests) &gt;= 1000 AND breach duration (minutes) &gt;= 5. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    750,
+    1000,
+    5
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Freeze releases when the error budget is nearly depleted</span><code>Change only remaining error budget (%) &lt; 10 to remaining error budget (%) &lt;= 10.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (remaining error budget (%), six-hour burn rate (multiples of allowed rate), remaining SLO window (hours)). Return true if and only if remaining error budget (%) &lt; 10 AND six-hour burn rate (multiples of allowed rate) &gt; 1 AND remaining SLO window (hours) &gt;= 24. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    10,
+    2,
+    24
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Permit canary promotion after sufficient healthy traffic</span><code>Change only canary error rate (%) &lt;= 0.5 to canary error rate (%) &lt; 0.5.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (canary error rate (%), canary p95 latency (milliseconds), canary requests (count), observation duration (minutes)). Return true if and only if canary error rate (%) &lt;= 0.5 AND canary p95 latency (milliseconds) &lt;= 300 AND canary requests (count) &gt;= 10000 AND observation duration (minutes) &gt;= 15. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    0.5,
+    300,
+    10000,
+    15
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Permit a node drain with sufficient spare capacity</span><code>Change only spare cluster capacity (%) &gt;= 20 to spare cluster capacity (%) &gt; 20.</code><strong>verified</strong></summary>
+  <section><div>Original returned true. Mutant returned false on the same inputs.<p>Arguments in order: (spare cluster capacity (%), unavailable nodes (count), blocking disruption budgets (count)). Return true if and only if spare cluster capacity (%) &gt;= 20 AND unavailable nodes (count) &lt; 2 AND blocking disruption budgets (count) &lt;= 0. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    20,
+    0,
+    0
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="verified" ><summary><span>Add capacity when demand is high and cooldown has elapsed</span><code>Change only average CPU utilization (%) &gt; 75 to average CPU utilization (%) &gt;= 75.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (average CPU utilization (%), time since last scaling event (seconds), remaining replica capacity (count)). Return true if and only if average CPU utilization (%) &gt; 75 AND time since last scaling event (seconds) &gt;= 180 AND remaining replica capacity (count) &gt;= 1. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    75,
+    180,
+    1
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Page on database connection pool exhaustion</span><code>Change only pool utilization (%) &gt; 95 to pool utilization (%) &gt;= 95.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (pool utilization (%), waiting clients (count), p95 acquisition time (milliseconds)). Return true if and only if pool utilization (%) &gt; 95 AND waiting clients (count) &gt;= 10 AND p95 acquisition time (milliseconds) &gt; 250. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    95,
+    10,
+    251
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Page on elevated HTTP server errors</span><code>Change only HTTP 5xx rate (%) &gt; 5 to HTTP 5xx rate (%) &gt;= 5.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (HTTP 5xx rate (%), request volume (requests/minute), breach duration (minutes)). Return true if and only if HTTP 5xx rate (%) &gt; 5 AND request volume (requests/minute) &gt;= 100 AND breach duration (minutes) &gt;= 5. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    5,
+    100,
+    5
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Page on sustained packet loss with adequate probe coverage</span><code>Change only packet loss (%) &gt; 2 to packet loss (%) &gt;= 2.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (packet loss (%), probe packets (count), affected zones (count)). Return true if and only if packet loss (%) &gt; 2 AND probe packets (count) &gt;= 500 AND affected zones (count) &gt;= 2. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    2,
+    500,
+    2
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Page when scheduled backups are overdue and failing</span><code>Change only last successful backup age (hours) &gt; 26 to last successful backup age (hours) &gt;= 26.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (last successful backup age (hours), consecutive backup failures (count)). Return true if and only if last successful backup age (hours) &gt; 26 AND consecutive backup failures (count) &gt;= 2. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    26,
+    2
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Alert on sustained low available memory</span><code>Change only available memory (%) &lt; 10 to available memory (%) &lt;= 10.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (available memory (%), pressure duration (minutes), swap usage (%)). Return true if and only if available memory (%) &lt; 10 AND pressure duration (minutes) &gt;= 5 AND swap usage (%) &gt; 20. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    10,
+    5,
+    21
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Alert on an aging message backlog</span><code>Change only oldest message age (seconds) &gt; 120 to oldest message age (seconds) &gt;= 120.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (oldest message age (seconds), queued messages (count), backlog growth (messages/minute)). Return true if and only if oldest message age (seconds) &gt; 120 AND queued messages (count) &gt;= 500 AND backlog growth (messages/minute) &gt; 0. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    120,
+    500,
+    1
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="verified" ><summary><span>Alert on poor cache effectiveness and excessive origin traffic</span><code>Change only cache hit rate (%) &lt; 85 to cache hit rate (%) &lt;= 85.</code><strong>verified</strong></summary>
+  <section><div>Original returned false. Mutant returned true on the same inputs.<p>Arguments in order: (cache hit rate (%), origin traffic (requests/second), degradation duration (minutes)). Return true if and only if cache hit rate (%) &lt; 85 AND origin traffic (requests/second) &gt; 500 AND degradation duration (minutes) &gt;= 10. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    85,
+    501,
+    10
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="caught" ><summary><span>Fail over traffic when primary availability falls below target</span><code>Change only primary availability (%) &lt; 99 to primary availability (%) &lt;= 99.</code><strong>caught</strong></summary>
+  <section><div>The existing suite already distinguishes this change.<p>Arguments in order: (primary availability (%), secondary availability (%), primary degradation duration (minutes)). Return true if and only if primary availability (%) &lt; 99 AND secondary availability (%) &gt;= 99.9 AND primary degradation duration (minutes) &gt;= 5. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    99,
+    99.99,
+    10
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details><details class="caught" ><summary><span>Open a dependency circuit breaker on frequent failures</span><code>Change only dependency failure rate (%) &gt;= 50 to dependency failure rate (%) &gt; 50.</code><strong>caught</strong></summary>
+  <section><div>The existing suite already distinguishes this change.<p>Arguments in order: (dependency failure rate (%), calls in observation window (count), consecutive failures (count)). Return true if and only if dependency failure rate (%) &gt;= 50 AND calls in observation window (count) &gt;= 20 AND consecutive failures (count) &gt;= 3. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    50,
+    20,
+    3
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="caught" ><summary><span>Accept a disaster recovery restore within recovery objectives</span><code>Change only restore duration (minutes) &lt;= 60 to restore duration (minutes) &lt; 60.</code><strong>caught</strong></summary>
+  <section><div>The existing suite already distinguishes this change.<p>Arguments in order: (restore duration (minutes), data loss window (minutes), failed integrity checks (count)). Return true if and only if restore duration (minutes) &lt;= 60 AND data loss window (minutes) &lt;= 15 AND failed integrity checks (count) &lt;= 0. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    60,
+    10,
+    0
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="caught" ><summary><span>Admit an instance after consecutive successful readiness probes</span><code>Change only consecutive successful probes (count) &gt;= 3 to consecutive successful probes (count) &gt; 3.</code><strong>caught</strong></summary>
+  <section><div>The existing suite already distinguishes this change.<p>Arguments in order: (consecutive successful probes (count), instance uptime (seconds), probe latency (milliseconds)). Return true if and only if consecutive successful probes (count) &gt;= 3 AND instance uptime (seconds) &gt;= 30 AND probe latency (milliseconds) &lt; 500. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    3,
+    60,
+    150
+  ],
+  &quot;expected&quot;: true
+}</pre></section></details><details class="caught" ><summary><span>Alert on delayed log ingestion during active traffic</span><code>Change only ingestion delay (seconds) &gt; 60 to ingestion delay (seconds) &gt;= 60.</code><strong>caught</strong></summary>
+  <section><div>The existing suite already distinguishes this change.<p>Arguments in order: (ingestion delay (seconds), incoming events (events/second), delay duration (minutes)). Return true if and only if ingestion delay (seconds) &gt; 60 AND incoming events (events/second) &gt;= 100 AND delay duration (minutes) &gt;= 5. All arguments are finite numbers. &gt;= and &lt;= include equality; &gt; and &lt; exclude it.</p></div><pre>{
+  &quot;inputs&quot;: [
+    60,
+    250,
+    10
+  ],
+  &quot;expected&quot;: false
+}</pre></section></details>
+  <footer>Omega workflow &nbsp; / &nbsp; Tirion &nbsp; / &nbsp; Human review required</footer></main></html>

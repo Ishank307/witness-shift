@@ -1,0 +1,222 @@
+{"at":"2026-12-20T22:01:31.462Z","event":"start","id":"night-20261220","mode":"shift","revision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T22:01:31.480Z","event":"checkpoint","step":0,"next":["scout"]}
+{"at":"2026-12-20T22:01:32.259Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T22:01:39.421Z","event":"scout","order":["canary-rollback","replication-lag","disk-exhaustion","fast-burn-page","scale-in","certificate-expiry","cpu-saturation","tail-latency","error-budget-freeze","canary-promotion","node-drain","scale-out","connection-pool","http-error-rate","network-loss","backup-staleness","memory-pressure","queue-backlog","cache-degradation","traffic-failover","circuit-breaker","restore-validation","readiness-admission","log-ingestion"]}
+{"at":"2026-12-20T22:01:39.426Z","event":"checkpoint","step":1,"next":["witness"]}
+{"at":"2026-12-20T22:01:40.091Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T22:01:40.093Z","event":"challenge","key":"canary-rollback"}
+{"at":"2026-12-20T22:01:44.942Z","event":"verdict","key":"canary-rollback","status":"verified","example":{"inputs":[2,500,3],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T22:01:44.958Z","event":"checkpoint","step":2,"next":["review"]}
+{"at":"2026-12-20T22:01:44.967Z","event":"checkpoint","step":3,"next":["final"]}
+{"at":"2026-12-20T22:01:44.971Z","event":"checkpoint","step":4,"next":[]}
+{"at":"2026-12-20T22:01:44.974Z","event":"checkpoint","step":4,"next":[]}
+{"at":"2026-12-20T22:01:44.978Z","event":"scheduled","index":1,"wait":951702}
+{"at":"2026-12-20T22:17:36.775Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T22:17:37.577Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T22:17:37.578Z","event":"challenge","key":"replication-lag"}
+{"at":"2026-12-20T22:17:42.984Z","event":"verdict","key":"replication-lag","status":"verified","example":{"inputs":[30,60,1],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T22:17:42.994Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T22:17:43.002Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T22:17:43.006Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T22:17:43.010Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T22:17:43.013Z","event":"scheduled","index":2,"wait":958885}
+{"at":"2026-12-20T22:33:42.000Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T22:33:42.797Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T22:33:42.799Z","event":"challenge","key":"disk-exhaustion"}
+{"at":"2026-12-20T22:33:48.757Z","event":"verdict","key":"disk-exhaustion","status":"verified","example":{"inputs":[8,5,1],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T22:33:48.768Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T22:33:48.775Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T22:33:48.778Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T22:33:48.781Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T22:33:48.784Z","event":"scheduled","index":3,"wait":958332}
+{"at":"2026-12-20T22:49:47.216Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T22:49:48.257Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T22:49:48.259Z","event":"challenge","key":"fast-burn-page"}
+{"at":"2026-12-20T22:49:55.247Z","event":"verdict","key":"fast-burn-page","status":"verified","example":{"inputs":[14.4,15,1000],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T22:49:55.258Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T22:49:55.265Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T22:49:55.268Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T22:49:55.271Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T22:49:55.275Z","event":"scheduled","index":4,"wait":957059}
+{"at":"2026-12-20T23:05:52.438Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T23:05:53.226Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T23:05:53.228Z","event":"challenge","key":"scale-in"}
+{"at":"2026-12-20T23:05:58.882Z","event":"verdict","key":"scale-in","status":"verified","example":{"inputs":[30,15,1,0],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-20T23:05:58.891Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T23:05:58.898Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T23:05:58.901Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:05:58.905Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:05:58.908Z","event":"scheduled","index":5,"wait":958644}
+{"at":"2026-12-20T23:21:57.653Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T23:21:58.560Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T23:21:58.562Z","event":"challenge","key":"certificate-expiry"}
+{"at":"2026-12-20T23:22:04.281Z","event":"verdict","key":"certificate-expiry","status":"verified","example":{"inputs":[14,2],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T23:22:04.290Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T23:22:04.297Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T23:22:04.300Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:22:04.303Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:22:04.306Z","event":"scheduled","index":6,"wait":958464}
+{"at":"2026-12-20T23:38:02.862Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T23:38:03.561Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T23:38:03.563Z","event":"challenge","key":"cpu-saturation"}
+{"at":"2026-12-20T23:38:08.987Z","event":"verdict","key":"cpu-saturation","status":"verified","example":{"inputs":[90,10,2],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T23:38:08.998Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T23:38:09.004Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T23:38:09.007Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:38:09.011Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:38:09.014Z","event":"scheduled","index":7,"wait":958974}
+{"at":"2026-12-20T23:54:08.093Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-20T23:54:08.860Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-20T23:54:08.863Z","event":"challenge","key":"tail-latency"}
+{"at":"2026-12-20T23:54:15.472Z","event":"verdict","key":"tail-latency","status":"verified","example":{"inputs":[750,1000,5],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-20T23:54:15.482Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-20T23:54:15.487Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-20T23:54:15.490Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:54:15.493Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-20T23:54:15.496Z","event":"scheduled","index":8,"wait":957710}
+{"at":"2026-12-21T00:10:13.308Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T00:10:14.084Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T00:10:14.086Z","event":"challenge","key":"error-budget-freeze"}
+{"at":"2026-12-21T00:10:19.677Z","event":"verdict","key":"error-budget-freeze","status":"verified","example":{"inputs":[10,2,24],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T00:10:19.686Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T00:10:19.692Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T00:10:19.695Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:10:19.698Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:10:19.701Z","event":"scheduled","index":9,"wait":958723}
+{"at":"2026-12-21T00:26:18.526Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T00:26:19.332Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T00:26:19.334Z","event":"challenge","key":"canary-promotion"}
+{"at":"2026-12-21T00:26:25.249Z","event":"verdict","key":"canary-promotion","status":"verified","example":{"inputs":[0.5,300,10000,15],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-21T00:26:25.259Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T00:26:25.265Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T00:26:25.268Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:26:25.271Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:26:25.275Z","event":"scheduled","index":10,"wait":958368}
+{"at":"2026-12-21T00:42:23.740Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T00:42:24.608Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T00:42:24.610Z","event":"challenge","key":"node-drain"}
+{"at":"2026-12-21T00:42:29.886Z","event":"verdict","key":"node-drain","status":"verified","example":{"inputs":[20,0,0],"expected":true},"reason":"Original returned true. Mutant returned false on the same inputs."}
+{"at":"2026-12-21T00:42:29.896Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T00:42:29.902Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T00:42:29.905Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:42:29.908Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:42:29.911Z","event":"scheduled","index":11,"wait":958949}
+{"at":"2026-12-21T00:58:28.956Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T00:58:29.663Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T00:58:29.665Z","event":"challenge","key":"scale-out"}
+{"at":"2026-12-21T00:58:36.585Z","event":"verdict","key":"scale-out","status":"verified","example":{"inputs":[75,180,1],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T00:58:36.595Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T00:58:36.601Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T00:58:36.605Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:58:36.608Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T00:58:36.611Z","event":"scheduled","index":12,"wait":957467}
+{"at":"2026-12-21T01:14:34.132Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T01:14:35.153Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T01:14:35.155Z","event":"challenge","key":"connection-pool"}
+{"at":"2026-12-21T01:14:41.219Z","event":"verdict","key":"connection-pool","status":"verified","example":{"inputs":[95,10,251],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T01:14:41.228Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T01:14:41.235Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T01:14:41.239Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T01:14:41.242Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T01:14:41.245Z","event":"scheduled","index":13,"wait":958051}
+{"at":"2026-12-21T01:30:39.336Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T01:30:40.217Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T01:30:40.219Z","event":"challenge","key":"http-error-rate"}
+{"at":"2026-12-21T01:30:46.875Z","event":"verdict","key":"http-error-rate","status":"verified","example":{"inputs":[5,100,5],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T01:30:46.886Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T01:30:46.891Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T01:30:46.894Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T01:30:46.897Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T01:30:46.900Z","event":"scheduled","index":14,"wait":957614}
+{"at":"2026-12-21T01:46:44.615Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T01:46:45.266Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T01:46:45.268Z","event":"challenge","key":"network-loss"}
+{"at":"2026-12-21T01:46:51.180Z","event":"verdict","key":"network-loss","status":"verified","example":{"inputs":[2,500,2],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T01:46:51.190Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T01:46:51.196Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T01:46:51.199Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T01:46:51.202Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T01:46:51.205Z","event":"scheduled","index":15,"wait":958527}
+{"at":"2026-12-21T02:02:49.827Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T02:02:50.659Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T02:02:50.661Z","event":"challenge","key":"backup-staleness"}
+{"at":"2026-12-21T02:02:57.646Z","event":"verdict","key":"backup-staleness","status":"verified","example":{"inputs":[26,2],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T02:02:57.655Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T02:02:57.663Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T02:02:57.666Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:02:57.669Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:02:57.672Z","event":"scheduled","index":16,"wait":957278}
+{"at":"2026-12-21T02:18:55.054Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T02:18:55.833Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T02:18:55.835Z","event":"challenge","key":"memory-pressure"}
+{"at":"2026-12-21T02:19:03.300Z","event":"verdict","key":"memory-pressure","status":"verified","example":{"inputs":[10,5,21],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T02:19:03.311Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T02:19:03.316Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T02:19:03.319Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:19:03.323Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:19:03.326Z","event":"scheduled","index":17,"wait":956842}
+{"at":"2026-12-21T02:35:00.266Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T02:35:01.240Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T02:35:01.242Z","event":"challenge","key":"queue-backlog"}
+{"at":"2026-12-21T02:35:08.134Z","event":"verdict","key":"queue-backlog","status":"verified","example":{"inputs":[120,500,1],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T02:35:08.143Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T02:35:08.149Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T02:35:08.152Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:35:08.155Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:35:08.158Z","event":"scheduled","index":18,"wait":957228}
+{"at":"2026-12-21T02:51:05.448Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T02:51:06.194Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T02:51:06.196Z","event":"challenge","key":"cache-degradation"}
+{"at":"2026-12-21T02:51:12.170Z","event":"verdict","key":"cache-degradation","status":"verified","example":{"inputs":[85,501,10],"expected":false},"reason":"Original returned false. Mutant returned true on the same inputs."}
+{"at":"2026-12-21T02:51:12.180Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T02:51:12.186Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T02:51:12.189Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:51:12.192Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T02:51:12.195Z","event":"scheduled","index":19,"wait":958409}
+{"at":"2026-12-21T03:07:10.670Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T03:07:11.214Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T03:07:11.216Z","event":"challenge","key":"traffic-failover"}
+{"at":"2026-12-21T03:07:11.219Z","event":"verdict","key":"traffic-failover","status":"caught","example":{"inputs":[99,99.99,10],"expected":false},"reason":"The existing suite already distinguishes this change."}
+{"at":"2026-12-21T03:07:11.229Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T03:07:11.273Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T03:07:11.277Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:07:11.280Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:07:11.283Z","event":"scheduled","index":20,"wait":964539}
+{"at":"2026-12-21T03:23:15.916Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T03:23:16.702Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T03:23:16.704Z","event":"challenge","key":"circuit-breaker"}
+{"at":"2026-12-21T03:23:16.707Z","event":"verdict","key":"circuit-breaker","status":"caught","example":{"inputs":[50,20,3],"expected":true},"reason":"The existing suite already distinguishes this change."}
+{"at":"2026-12-21T03:23:16.717Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T03:23:16.723Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T03:23:16.726Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:23:16.729Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:23:16.732Z","event":"scheduled","index":21,"wait":964308}
+{"at":"2026-12-21T03:39:21.142Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T03:39:22.087Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T03:39:22.089Z","event":"challenge","key":"restore-validation"}
+{"at":"2026-12-21T03:39:22.093Z","event":"verdict","key":"restore-validation","status":"caught","example":{"inputs":[60,10,0],"expected":true},"reason":"The existing suite already distinguishes this change."}
+{"at":"2026-12-21T03:39:22.103Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T03:39:22.109Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T03:39:22.112Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:39:22.115Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:39:22.119Z","event":"scheduled","index":22,"wait":964139}
+{"at":"2026-12-21T03:55:26.354Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T03:55:27.289Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T03:55:27.291Z","event":"challenge","key":"readiness-admission"}
+{"at":"2026-12-21T03:55:27.293Z","event":"verdict","key":"readiness-admission","status":"caught","example":{"inputs":[3,60,150],"expected":true},"reason":"The existing suite already distinguishes this change."}
+{"at":"2026-12-21T03:55:27.302Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T03:55:27.308Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T03:55:27.311Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:55:27.315Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T03:55:27.317Z","event":"scheduled","index":23,"wait":964159}
+{"at":"2026-12-21T04:11:31.580Z","event":"checkpoint","step":0,"next":["witness"]}
+{"at":"2026-12-21T04:11:32.362Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T04:11:32.363Z","event":"challenge","key":"log-ingestion"}
+{"at":"2026-12-21T04:11:32.367Z","event":"verdict","key":"log-ingestion","status":"caught","example":{"inputs":[60,250,10],"expected":false},"reason":"The existing suite already distinguishes this change."}
+{"at":"2026-12-21T04:11:32.376Z","event":"checkpoint","step":1,"next":["review"]}
+{"at":"2026-12-21T04:11:32.382Z","event":"checkpoint","step":2,"next":["final"]}
+{"at":"2026-12-21T04:11:32.386Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T04:11:32.389Z","event":"checkpoint","step":3,"next":[]}
+{"at":"2026-12-21T04:11:32.802Z","event":"sonar","gate":"OK","coverage":null,"analysisRevision":"7c09e09794386fa52d0b18ee499315475c0e4264"}
+{"at":"2026-12-21T04:11:32.811Z","event":"release","gate":"OK","decision":"human-review"}
+{"at":"2026-12-21T04:11:32.814Z","event":"complete","count":24,"report":"runs/night-20261220/morning.html"}

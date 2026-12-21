@@ -1,0 +1,394 @@
+{
+  "id": "night-20261220",
+  "mode": "shift",
+  "revision": "7c09e09794386fa52d0b18ee499315475c0e4264",
+  "startedAt": "2026-12-20T22:01:31.462Z",
+  "updatedAt": "2026-12-21T04:11:32.804Z",
+  "results": [
+    {
+      "key": "canary-rollback",
+      "policy": "Roll back a canary with a sustained error regression",
+      "mutation": "Change only error rate increase (percentage points) >= 2 to error rate increase (percentage points) > 2.",
+      "contract": "Arguments in order: (error rate increase (percentage points), canary requests (count), regression duration (minutes)). Return true if and only if error rate increase (percentage points) >= 2 AND canary requests (count) >= 500 AND regression duration (minutes) >= 3. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          2,
+          500,
+          3
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "replication-lag",
+      "policy": "Remove a stale database replica from read routing",
+      "mutation": "Change only replication lag (seconds) >= 30 to replication lag (seconds) > 30.",
+      "contract": "Arguments in order: (replication lag (seconds), lag duration (seconds), other healthy replicas (count)). Return true if and only if replication lag (seconds) >= 30 AND lag duration (seconds) >= 60 AND other healthy replicas (count) >= 1. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          30,
+          60,
+          1
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "disk-exhaustion",
+      "policy": "Page on imminent disk exhaustion",
+      "mutation": "Change only free disk space (%) <= 8 to free disk space (%) < 8.",
+      "contract": "Arguments in order: (free disk space (%), projected time to full (hours), disk growth (GiB/hour)). Return true if and only if free disk space (%) <= 8 AND projected time to full (hours) < 6 AND disk growth (GiB/hour) > 0. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          8,
+          5,
+          1
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "fast-burn-page",
+      "policy": "Page on multi-window SLO error budget burn",
+      "mutation": "Change only one-hour burn rate (multiples of allowed rate) >= 14.4 to one-hour burn rate (multiples of allowed rate) > 14.4.",
+      "contract": "Arguments in order: (one-hour burn rate (multiples of allowed rate), five-minute burn rate (multiples of allowed rate), one-hour requests (count)). Return true if and only if one-hour burn rate (multiples of allowed rate) >= 14.4 AND five-minute burn rate (multiples of allowed rate) >= 14.4 AND one-hour requests (count) >= 1000. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          14.4,
+          15,
+          1000
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "scale-in",
+      "policy": "Remove capacity under sustained low utilization",
+      "mutation": "Change only average CPU utilization (%) < 30 to average CPU utilization (%) <= 30.",
+      "contract": "Arguments in order: (average CPU utilization (%), low utilization duration (minutes), replicas above minimum (count), pending requests (count)). Return true if and only if average CPU utilization (%) < 30 AND low utilization duration (minutes) >= 15 AND replicas above minimum (count) >= 1 AND pending requests (count) <= 0. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          30,
+          15,
+          1,
+          0
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "certificate-expiry",
+      "policy": "Escalate an expiring certificate after renewal failures",
+      "mutation": "Change only certificate lifetime remaining (days) <= 14 to certificate lifetime remaining (days) < 14.",
+      "contract": "Arguments in order: (certificate lifetime remaining (days), consecutive renewal failures (count)). Return true if and only if certificate lifetime remaining (days) <= 14 AND consecutive renewal failures (count) >= 2. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          14,
+          2
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "cpu-saturation",
+      "policy": "Page on sustained CPU saturation",
+      "mutation": "Change only CPU utilization (%) >= 90 to CPU utilization (%) > 90.",
+      "contract": "Arguments in order: (CPU utilization (%), saturation duration (minutes), active instances (count)). Return true if and only if CPU utilization (%) >= 90 AND saturation duration (minutes) >= 10 AND active instances (count) >= 2. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          90,
+          10,
+          2
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "tail-latency",
+      "policy": "Alert on sustained high p99 request latency",
+      "mutation": "Change only p99 latency (milliseconds) >= 750 to p99 latency (milliseconds) > 750.",
+      "contract": "Arguments in order: (p99 latency (milliseconds), sample size (requests), breach duration (minutes)). Return true if and only if p99 latency (milliseconds) >= 750 AND sample size (requests) >= 1000 AND breach duration (minutes) >= 5. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          750,
+          1000,
+          5
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "error-budget-freeze",
+      "policy": "Freeze releases when the error budget is nearly depleted",
+      "mutation": "Change only remaining error budget (%) < 10 to remaining error budget (%) <= 10.",
+      "contract": "Arguments in order: (remaining error budget (%), six-hour burn rate (multiples of allowed rate), remaining SLO window (hours)). Return true if and only if remaining error budget (%) < 10 AND six-hour burn rate (multiples of allowed rate) > 1 AND remaining SLO window (hours) >= 24. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          10,
+          2,
+          24
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "canary-promotion",
+      "policy": "Permit canary promotion after sufficient healthy traffic",
+      "mutation": "Change only canary error rate (%) <= 0.5 to canary error rate (%) < 0.5.",
+      "contract": "Arguments in order: (canary error rate (%), canary p95 latency (milliseconds), canary requests (count), observation duration (minutes)). Return true if and only if canary error rate (%) <= 0.5 AND canary p95 latency (milliseconds) <= 300 AND canary requests (count) >= 10000 AND observation duration (minutes) >= 15. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          0.5,
+          300,
+          10000,
+          15
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "node-drain",
+      "policy": "Permit a node drain with sufficient spare capacity",
+      "mutation": "Change only spare cluster capacity (%) >= 20 to spare cluster capacity (%) > 20.",
+      "contract": "Arguments in order: (spare cluster capacity (%), unavailable nodes (count), blocking disruption budgets (count)). Return true if and only if spare cluster capacity (%) >= 20 AND unavailable nodes (count) < 2 AND blocking disruption budgets (count) <= 0. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          20,
+          0,
+          0
+        ],
+        "expected": true
+      },
+      "reason": "Original returned true. Mutant returned false on the same inputs."
+    },
+    {
+      "key": "scale-out",
+      "policy": "Add capacity when demand is high and cooldown has elapsed",
+      "mutation": "Change only average CPU utilization (%) > 75 to average CPU utilization (%) >= 75.",
+      "contract": "Arguments in order: (average CPU utilization (%), time since last scaling event (seconds), remaining replica capacity (count)). Return true if and only if average CPU utilization (%) > 75 AND time since last scaling event (seconds) >= 180 AND remaining replica capacity (count) >= 1. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          75,
+          180,
+          1
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "connection-pool",
+      "policy": "Page on database connection pool exhaustion",
+      "mutation": "Change only pool utilization (%) > 95 to pool utilization (%) >= 95.",
+      "contract": "Arguments in order: (pool utilization (%), waiting clients (count), p95 acquisition time (milliseconds)). Return true if and only if pool utilization (%) > 95 AND waiting clients (count) >= 10 AND p95 acquisition time (milliseconds) > 250. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          95,
+          10,
+          251
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "http-error-rate",
+      "policy": "Page on elevated HTTP server errors",
+      "mutation": "Change only HTTP 5xx rate (%) > 5 to HTTP 5xx rate (%) >= 5.",
+      "contract": "Arguments in order: (HTTP 5xx rate (%), request volume (requests/minute), breach duration (minutes)). Return true if and only if HTTP 5xx rate (%) > 5 AND request volume (requests/minute) >= 100 AND breach duration (minutes) >= 5. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          5,
+          100,
+          5
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "network-loss",
+      "policy": "Page on sustained packet loss with adequate probe coverage",
+      "mutation": "Change only packet loss (%) > 2 to packet loss (%) >= 2.",
+      "contract": "Arguments in order: (packet loss (%), probe packets (count), affected zones (count)). Return true if and only if packet loss (%) > 2 AND probe packets (count) >= 500 AND affected zones (count) >= 2. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          2,
+          500,
+          2
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "backup-staleness",
+      "policy": "Page when scheduled backups are overdue and failing",
+      "mutation": "Change only last successful backup age (hours) > 26 to last successful backup age (hours) >= 26.",
+      "contract": "Arguments in order: (last successful backup age (hours), consecutive backup failures (count)). Return true if and only if last successful backup age (hours) > 26 AND consecutive backup failures (count) >= 2. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          26,
+          2
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "memory-pressure",
+      "policy": "Alert on sustained low available memory",
+      "mutation": "Change only available memory (%) < 10 to available memory (%) <= 10.",
+      "contract": "Arguments in order: (available memory (%), pressure duration (minutes), swap usage (%)). Return true if and only if available memory (%) < 10 AND pressure duration (minutes) >= 5 AND swap usage (%) > 20. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          10,
+          5,
+          21
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "queue-backlog",
+      "policy": "Alert on an aging message backlog",
+      "mutation": "Change only oldest message age (seconds) > 120 to oldest message age (seconds) >= 120.",
+      "contract": "Arguments in order: (oldest message age (seconds), queued messages (count), backlog growth (messages/minute)). Return true if and only if oldest message age (seconds) > 120 AND queued messages (count) >= 500 AND backlog growth (messages/minute) > 0. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          120,
+          500,
+          1
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "cache-degradation",
+      "policy": "Alert on poor cache effectiveness and excessive origin traffic",
+      "mutation": "Change only cache hit rate (%) < 85 to cache hit rate (%) <= 85.",
+      "contract": "Arguments in order: (cache hit rate (%), origin traffic (requests/second), degradation duration (minutes)). Return true if and only if cache hit rate (%) < 85 AND origin traffic (requests/second) > 500 AND degradation duration (minutes) >= 10. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "verified",
+      "example": {
+        "inputs": [
+          85,
+          501,
+          10
+        ],
+        "expected": false
+      },
+      "reason": "Original returned false. Mutant returned true on the same inputs."
+    },
+    {
+      "key": "traffic-failover",
+      "policy": "Fail over traffic when primary availability falls below target",
+      "mutation": "Change only primary availability (%) < 99 to primary availability (%) <= 99.",
+      "contract": "Arguments in order: (primary availability (%), secondary availability (%), primary degradation duration (minutes)). Return true if and only if primary availability (%) < 99 AND secondary availability (%) >= 99.9 AND primary degradation duration (minutes) >= 5. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "caught",
+      "example": {
+        "inputs": [
+          99,
+          99.99,
+          10
+        ],
+        "expected": false
+      },
+      "reason": "The existing suite already distinguishes this change."
+    },
+    {
+      "key": "circuit-breaker",
+      "policy": "Open a dependency circuit breaker on frequent failures",
+      "mutation": "Change only dependency failure rate (%) >= 50 to dependency failure rate (%) > 50.",
+      "contract": "Arguments in order: (dependency failure rate (%), calls in observation window (count), consecutive failures (count)). Return true if and only if dependency failure rate (%) >= 50 AND calls in observation window (count) >= 20 AND consecutive failures (count) >= 3. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "caught",
+      "example": {
+        "inputs": [
+          50,
+          20,
+          3
+        ],
+        "expected": true
+      },
+      "reason": "The existing suite already distinguishes this change."
+    },
+    {
+      "key": "restore-validation",
+      "policy": "Accept a disaster recovery restore within recovery objectives",
+      "mutation": "Change only restore duration (minutes) <= 60 to restore duration (minutes) < 60.",
+      "contract": "Arguments in order: (restore duration (minutes), data loss window (minutes), failed integrity checks (count)). Return true if and only if restore duration (minutes) <= 60 AND data loss window (minutes) <= 15 AND failed integrity checks (count) <= 0. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "caught",
+      "example": {
+        "inputs": [
+          60,
+          10,
+          0
+        ],
+        "expected": true
+      },
+      "reason": "The existing suite already distinguishes this change."
+    },
+    {
+      "key": "readiness-admission",
+      "policy": "Admit an instance after consecutive successful readiness probes",
+      "mutation": "Change only consecutive successful probes (count) >= 3 to consecutive successful probes (count) > 3.",
+      "contract": "Arguments in order: (consecutive successful probes (count), instance uptime (seconds), probe latency (milliseconds)). Return true if and only if consecutive successful probes (count) >= 3 AND instance uptime (seconds) >= 30 AND probe latency (milliseconds) < 500. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "caught",
+      "example": {
+        "inputs": [
+          3,
+          60,
+          150
+        ],
+        "expected": true
+      },
+      "reason": "The existing suite already distinguishes this change."
+    },
+    {
+      "key": "log-ingestion",
+      "policy": "Alert on delayed log ingestion during active traffic",
+      "mutation": "Change only ingestion delay (seconds) > 60 to ingestion delay (seconds) >= 60.",
+      "contract": "Arguments in order: (ingestion delay (seconds), incoming events (events/second), delay duration (minutes)). Return true if and only if ingestion delay (seconds) > 60 AND incoming events (events/second) >= 100 AND delay duration (minutes) >= 5. All arguments are finite numbers. >= and <= include equality; > and < exclude it.",
+      "status": "caught",
+      "example": {
+        "inputs": [
+          60,
+          250,
+          10
+        ],
+        "expected": false
+      },
+      "reason": "The existing suite already distinguishes this change."
+    }
+  ],
+  "gate": "OK"
+}
